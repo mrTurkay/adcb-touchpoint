@@ -1,0 +1,48 @@
+{
+  "name": "adcb-touchpoint",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/generate-config.js && next build --webpack",
+    "start": "next start",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
+    "generate-icons": "node src/components/Icon/scripts/generate-icons.mjs",
+    "generate:config": "node scripts/generate-config.js",
+    "build:prod": "STATIC_EXPORT=true next build && cp ./out/en.html ./out/index.html && node fixOutput.js",
+    "build:dist": "npm run generate:config && STATIC_EXPORT=true next build --webpack && cp ./out/en.html ./out/index.html && node fixOutput.js && node scripts/create-distribution.js",
+    "postbuild:dist": "node scripts/create-distribution.js"
+  },
+  "dependencies": {
+    "@formatjs/intl-localematcher": "^0.6.2",
+    "@react-google-maps/api": "^2.20.8",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.23.26",
+    "negotiator": "^1.0.0",
+    "next": "16.0.10",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "tailwind-merge": "^3.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.0.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "eslint-plugin-unused-imports": "^4.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.6",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
