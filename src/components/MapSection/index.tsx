@@ -115,7 +115,7 @@ export default function MapSection({
         <div className="relative pt-12 md:pt-16 pb-6 md:pb-8 w-full">
           <div className="mx-auto px-6 sm:px-6 lg:px-8 pad-65-lg">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8">
-              <h2 className="font-dm text-[32px] md:text-[48px] font-bold leading-[110%] text-gray-900 whitespace-pre-line">
+              <h2 className="heading-section whitespace-pre-line">
                 {title}
               </h2>
               <p className="text-gray-600 text-base md:text-lg max-w-2xl whitespace-pre-line">

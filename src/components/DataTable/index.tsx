@@ -41,7 +41,7 @@ export default function DataTable({
       <div className="overflow-x-auto">
         <table className="w-full border-collapse">
           <thead>
-            <tr className="border-b-2 border-[#862633]">
+            <tr className="relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[linear-gradient(90deg,#680C61_0%,#D10057_50%,#FF5B51_100%)]">
               {columns.map(column => (
                 <th
                   key={column.key}

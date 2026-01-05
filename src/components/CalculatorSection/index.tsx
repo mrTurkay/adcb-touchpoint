@@ -13,6 +13,7 @@ export default function CalculatorSection({
   phoneImage,
   dictionary,
   variant = 'centered',
+  lang = 'en',
   inputPlaceholder,
   inputLabel,
   disclaimer,
@@ -126,7 +127,7 @@ export default function CalculatorSection({
             <div className="relative flex flex-col h-full px-8 pt-10 pb-0 md:px-12 md:pt-12 md:pb-0 text-center">
               {/* Content - Top */}
               <div className="text-white z-10">
-                <h2 className="font-dm text-[32px] md:text-[48px] font-bold leading-[110%] mb-4 md:mb-6">
+                <h2 className="heading-section text-white mb-4 md:mb-6">
                   {title}
                 </h2>
                 <p className="font-dm text-base md:text-xl leading-[160%] mb-4 md:mb-8 max-w-[600px] mx-auto">
@@ -173,6 +174,7 @@ export default function CalculatorSection({
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
           dictionary={dictionary}
+          lang={lang}
         />
       )}
     </>

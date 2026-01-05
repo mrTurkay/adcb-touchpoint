@@ -31,7 +31,7 @@ export default function PartnersSection({
       {/* Header - with padding */}
       <div className="mx-auto px-6 sm:px-6 lg:px-8 pad-65-lg">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 md:mb-16 gap-4">
-          <h2 className="font-dm text-[32px] md:text-[48px] font-bold leading-[110%] tracking-[0%] text-[#273239]">
+          <h2 className="heading-section">
             {title}
           </h2>
           <Link

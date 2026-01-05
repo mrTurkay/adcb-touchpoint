@@ -118,7 +118,7 @@ export default function Slider({
       )}
 
       {showDots && length > 1 && (
-        <div className="absolute z-[15] bottom-32 md:bottom-40 left-1/2 -translate-x-1/2 flex items-center justify-center gap-2 bg-[#52004A] px-4 py-2 rounded-full">
+        <div className="absolute z-[15] bottom-20 md:bottom-28 left-1/2 -translate-x-1/2 flex items-center justify-center gap-2 bg-[#52004A]/70 backdrop-blur-sm px-4 py-2 rounded-full">
           {slides.map((_, index) => (
             <button
               key={index}
