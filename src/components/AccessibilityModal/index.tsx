@@ -2,11 +2,7 @@
 
 import { useState } from 'react';
 import { CloseIcon, LetterSpacingIcon, LineHeightIcon } from './icons';
-import {
-  OptionButton,
-  TextSizeButton,
-  ColorModeButton,
-} from './components';
+import { OptionButton, TextSizeButton, ColorModeButton } from './components';
 import { TextToSpeechControls, FloatingPlayer } from './TextToSpeech';
 
 interface AccessibilityModalProps {

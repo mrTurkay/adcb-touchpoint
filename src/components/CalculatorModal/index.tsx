@@ -174,7 +174,7 @@ export default function CalculatorModal({
     }
     // Fallback calculation when runtime config not available
     if (!selectedProduct || amount <= 0) return 0;
-    
+
     // Bu kısmı örnek olarak yapıldı. Çalışıyor.
     if (selectedProduct === 'Cards' && selectedCard) {
       const cardRates: Record<string, number> = {
@@ -190,10 +190,10 @@ export default function CalculatorModal({
       const rate = cardRates[selectedCard] ?? 1;
       return Math.round(amount * rate);
     }
-    
+
     // Product-specific calculations
     if (selectedProduct === 'CASA') {
-      return Math.round((amount * 0.1) * 12); // Monthly balance * rate * 12
+      return Math.round(amount * 0.1 * 12); // Monthly balance * rate * 12
     }
     if (selectedProduct === 'Loans') {
       return Math.round((amount / 1000) * 0.5); // Per 1000 AED
@@ -201,7 +201,7 @@ export default function CalculatorModal({
     if (selectedProduct === 'Electronic Channels') {
       return Math.round(amount * 2 * 12); // Transactions per month * rate * 12
     }
-    
+
     return Math.round(amount);
   };
 
@@ -319,16 +319,16 @@ export default function CalculatorModal({
                 {step < 5 && (
                   <div className="mb-6">
                     <div className="flex justify-center items-center gap-2 mb-3">
-                      {[1, 2, 3, 4].map((s) => (
+                      {[1, 2, 3, 4].map(s => (
                         <div
                           key={s}
                           className={`h-1.5 rounded-full transition-all duration-300 ${
-                            s <= step 
-                              ? 'w-8 bg-white' 
-                              : 'w-4 bg-white/30'
+                            s <= step ? 'w-8 bg-white' : 'w-4 bg-white/30'
                           } ${
                             // Skip steps for non-Cards products
-                            selectedProduct && selectedProduct !== 'Cards' && (s === 2 || s === 3)
+                            selectedProduct &&
+                            selectedProduct !== 'Cards' &&
+                            (s === 2 || s === 3)
                               ? 'hidden'
                               : ''
                           }`}
@@ -338,8 +338,10 @@ export default function CalculatorModal({
                     <p className="text-center text-white text-xs md:text-sm">
                       {selectedProduct === 'Cards' || !selectedProduct
                         ? `${step}/${totalSteps}`
-                        : step === 1 ? '1/2' : '2/2'
-                      } {t.calculatorModalSteps}
+                        : step === 1
+                          ? '1/2'
+                          : '2/2'}{' '}
+                      {t.calculatorModalSteps}
                     </p>
                   </div>
                 )}
@@ -528,7 +530,8 @@ export default function CalculatorModal({
                               {t.calculatorModalCardTypeSelected}
                             </p>
                             <p className="text-white text-lg md:text-2xl font-bold">
-                              {selectedCard || getCardTypeLabel(selectedCardType)}
+                              {selectedCard ||
+                                getCardTypeLabel(selectedCardType)}
                             </p>
                           </div>
                         )}

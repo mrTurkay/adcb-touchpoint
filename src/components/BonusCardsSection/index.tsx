@@ -69,9 +69,7 @@ export default function BonusCardsSection({
       {/* Header - with padding */}
       <div className="mx-auto px-6 sm:px-6 lg:px-8 pad-65-lg relative z-10">
         <div className="flex justify-between items-start mb-8 md:mb-12">
-          <h2 className="heading-section max-w-[600px]">
-            {title}
-          </h2>
+          <h2 className="heading-section max-w-[600px]">{title}</h2>
           <Link
             href={`/${lang}/offers`}
             className="hidden md:inline-block font-dm text-base font-medium text-[#9B1B6E] border-2 border-[#9B1B6E] rounded-full px-6 py-2 hover:bg-[#9B1B6E] hover:text-white transition-colors"

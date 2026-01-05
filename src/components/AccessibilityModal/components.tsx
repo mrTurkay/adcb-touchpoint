@@ -69,7 +69,11 @@ export function TextSizeButton({
   const sizeConfig = {
     default: { textClass: 'text-lg', label: 'Default', showUnderline: true },
     big: { textClass: 'text-2xl', label: 'Big', showUnderline: false },
-    'more-big': { textClass: 'text-3xl', label: 'More Big', showUnderline: false },
+    'more-big': {
+      textClass: 'text-3xl',
+      label: 'More Big',
+      showUnderline: false,
+    },
   };
 
   const config = sizeConfig[size];
@@ -86,8 +90,12 @@ export function TextSizeButton({
       style={isSelected ? gradientBorderStyle : undefined}
     >
       <div className="flex flex-col items-center">
-        <span className={cn('font-medium text-gray-700', config.textClass)}>A</span>
-        {config.showUnderline && <span className="w-4 h-0.5 bg-gray-700 mt-0.5" />}
+        <span className={cn('font-medium text-gray-700', config.textClass)}>
+          A
+        </span>
+        {config.showUnderline && (
+          <span className="w-4 h-0.5 bg-gray-700 mt-0.5" />
+        )}
       </div>
       <span className="text-sm font-medium text-gray-700">{config.label}</span>
     </button>
@@ -95,7 +103,7 @@ export function TextSizeButton({
 }
 
 // ============================================
-// Color Mode Button Component  
+// Color Mode Button Component
 // ============================================
 
 interface ColorModeButtonProps {

@@ -71,7 +71,13 @@ export function TextToSpeechControls({
       </button>
       <PlayerButton
         onClick={isPaused ? onResume : onPause}
-        icon={isPaused ? <PlayIcon className="text-green-600" /> : <PauseIcon className="text-green-600" />}
+        icon={
+          isPaused ? (
+            <PlayIcon className="text-green-600" />
+          ) : (
+            <PauseIcon className="text-green-600" />
+          )
+        }
         label={isPaused ? 'Resume' : 'Pause'}
         hasBorderLeft
       />

@@ -125,9 +125,7 @@ export default function HowToPaySection({
         <div
           className={`flex flex-col md:flex-row gap-8 ${compact ? 'mb-6 md:mb-8' : 'mb-12 md:mb-16'}`}
         >
-          <h2 className="heading-section md:flex-1">
-            {title}
-          </h2>
+          <h2 className="heading-section md:flex-1">{title}</h2>
           <p className="font-dm text-base md:text-xl font-normal leading-[26px] tracking-[0%] text-text-dark md:flex-1 md:max-w-[602px]">
             {description}
           </p>
