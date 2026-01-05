@@ -8,4 +8,5 @@ export interface ExpandableBannerProps {
   variant?: 'image' | 'gradient' | 'white';
   index?: number;
   isExpanded?: boolean;
+  href?: string;
 }

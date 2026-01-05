@@ -86,7 +86,7 @@ export default function HowToEarnSection({
     <section className="py-16 md:py-20">
       {/* Header - with padding */}
       <div className="mx-auto px-6 sm:px-6 lg:px-8 pad-65-lg">
-        <div className="flex flex-col md:flex-row gap-8 mb-12 md:mb-16">
+        <div className="flex flex-col md:flex-row gap-4 md:gap-8 mb-8 md:mb-16">
           <h2 className="font-dm text-[32px] md:text-[48px] font-bold leading-[110%] tracking-[0%] text-[#273239] md:flex-1">
             {title}
           </h2>

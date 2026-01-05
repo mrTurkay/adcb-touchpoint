@@ -33,6 +33,7 @@ export interface CalculatorSectionProps {
   phoneImage: string;
   dictionary?: CalculatorModalDictionary;
   variant?: 'centered' | 'split';
+  lang?: 'en' | 'ar';
   // Split variant specific props
   inputPlaceholder?: string;
   inputLabel?: string;

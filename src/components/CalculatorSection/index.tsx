@@ -13,6 +13,7 @@ export default function CalculatorSection({
   phoneImage,
   dictionary,
   variant = 'centered',
+  lang = 'en',
   inputPlaceholder,
   inputLabel,
   disclaimer,
@@ -173,6 +174,7 @@ export default function CalculatorSection({
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
           dictionary={dictionary}
+          lang={lang}
         />
       )}
     </>

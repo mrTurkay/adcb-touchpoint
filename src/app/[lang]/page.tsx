@@ -48,7 +48,7 @@ export default async function Page({
   const howToPayCards = getHowToPayCards(dict);
   const howToEarnCards = getHowToEarnCards(dict, lang);
   const bonusCards = getBonusCards(dict);
-  const banners = getBanners(dict);
+  const banners = getBanners(dict, lang);
   const faqItems = getFAQItems(dict);
   const mapLocations = getMapLocations(dict);
   const mapCategories = getMapCategories(dict);
@@ -110,6 +110,7 @@ export default async function Page({
           description={dict.calculatorDescription}
           buttonText={dict.calculatorButton}
           phoneImage="/calculator/phone-mockup.png"
+          lang={lang}
           dictionary={{
             calculatorModalTitle: dict.calculatorModalTitle,
             calculatorModalDescription: dict.calculatorModalDescription,

@@ -1,4 +1,7 @@
-export const getBanners = (dict: Record<string, string>) => [
+export const getBanners = (
+  dict: Record<string, string>,
+  lang: 'en' | 'ar' = 'en'
+) => [
   {
     title: dict.talabatBannerTitle,
     description: dict.talabatBannerDescription,
@@ -22,5 +25,6 @@ export const getBanners = (dict: Record<string, string>) => [
     backgroundImage: '/banners/YourPointsSection/Rectangle 240648509.png',
     phoneImage: '/banners/YourPointsSection/Rectangle 240648531.png',
     variant: 'white' as const,
+    href: `/${lang}/campaigns/touchpoints-max`,
   },
 ];

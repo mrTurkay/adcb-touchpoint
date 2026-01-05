@@ -17,6 +17,7 @@ interface BannerAnimationProps {
     backgroundGradient?: string;
     phoneImage?: string;
     variant?: 'image' | 'gradient' | 'white';
+    href?: string;
   };
 }
 
@@ -90,6 +91,7 @@ function BannerAnimation({
         phoneImage={banner.phoneImage}
         variant={banner.variant}
         isExpanded={true}
+        href={banner.href}
       />
     </motion.div>
   );
@@ -112,8 +114,8 @@ export default function YouPointsMaxSection({
           className="relative"
           style={{ height: `${banners.length * 100 + 50}vh` }}
         >
-          <div className="sticky top-24">
-            <div className="relative h-[600px]">
+          <div className="sticky top-16 md:top-24">
+            <div className="relative h-[720px] md:h-[620px]">
               {banners.map((banner, index) => (
                 <BannerAnimation
                   key={index}

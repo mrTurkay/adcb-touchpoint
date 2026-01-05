@@ -40,12 +40,14 @@ interface CalculatorModalProps {
   isOpen: boolean;
   onClose: () => void;
   dictionary: Dictionary;
+  lang?: 'en' | 'ar';
 }
 
 export default function CalculatorModal({
   isOpen,
   onClose,
   dictionary,
+  lang = 'en',
 }: CalculatorModalProps) {
   const t = dictionary;
 
@@ -265,8 +267,8 @@ export default function CalculatorModal({
               }}
             >
               <div className="px-6 md:px-10 pt-16 md:pt-16 pb-6 md:pb-10 flex-1 flex flex-col">
-                {/* Header - always visible */}
-                <div className="text-center text-white mb-8 md:mb-6 pb-8 border-b border-white/10">
+                <div className="text-center text-white mb-8 md:mb-6 pb-8 relative">
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md h-px bg-white/10" />
                   {step < 5 ? (
                     <>
                       <h2 className="font-dm text-[30px] md:text-[30px] font-bold leading-[100%] mb-4 text-[#F9F9F9]">
@@ -526,14 +528,14 @@ export default function CalculatorModal({
                       >
                         {t.calculatorModalStartAgain}
                       </button>
-                      <button
-                        onClick={resetAndClose}
-                        className="w-[150px] md:w-[132px] h-[54px] rounded-[40px] text-base font-semibold bg-white hover:bg-white/90 transition-all"
+                      <a
+                        href={`/${lang}/offers`}
+                        className="w-[150px] md:w-[160px] h-[54px] rounded-[40px] text-base font-semibold bg-white hover:bg-white/90 transition-all flex items-center justify-center"
                       >
                         <span className="bg-gradient-to-r from-[#680C61] via-[#D10057] to-[#FF5B51] bg-clip-text text-transparent">
                           {t.calculatorModalExplore}
                         </span>
-                      </button>
+                      </a>
                     </>
                   )}
                 </div>

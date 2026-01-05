@@ -27,7 +27,7 @@ export default function SegmentedTabs({
   return (
     <div
       className={cn(
-        'inline-flex items-center rounded-full overflow-x-auto scrollbar-hide',
+        'inline-flex items-center rounded-full overflow-x-auto scrollbar-hide max-w-full',
         isDark ? 'bg-white/20 p-1' : 'bg-[#EBEBEB] p-1',
         className
       )}
@@ -42,7 +42,7 @@ export default function SegmentedTabs({
             aria-selected={isActive}
             onClick={() => onTabChange(tab.id)}
             className={cn(
-              'flex-shrink-0 px-3 md:px-4 py-1.5 text-xs md:text-sm font-medium rounded-full transition-all duration-200 whitespace-nowrap',
+              'flex-shrink-0 px-4 md:px-5 py-2 md:py-2.5 text-[13px] md:text-sm font-medium rounded-full transition-all duration-200 whitespace-nowrap',
               'focus:outline-none focus-visible:bg-white/30',
               isDark
                 ? isActive

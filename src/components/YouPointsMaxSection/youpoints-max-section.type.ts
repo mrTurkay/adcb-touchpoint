@@ -6,6 +6,7 @@ export interface Banner {
   backgroundGradient?: string;
   phoneImage?: string;
   variant: 'image' | 'gradient' | 'white';
+  href?: string;
 }
 
 export interface YouPointsMaxSectionProps {
