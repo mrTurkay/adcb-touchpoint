@@ -61,7 +61,10 @@ async function fetchJson<T>(path: string, useCache = true): Promise<T> {
 
     return data as T;
   } catch (error) {
-    console.error(`Error loading config from ${fullPath}:`, error);
+    // Silent fail in development - config is optional
+    if (process.env.NODE_ENV === 'development') {
+      console.warn(`Config not found: ${fullPath} (using static data)`);
+    }
     throw error;
   }
 }

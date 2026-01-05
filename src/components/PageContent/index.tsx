@@ -22,6 +22,7 @@ export default function PageContent({ lang, dict }: PageContentProps) {
       cta: dict.banner1CTA,
       image: '/banner-phone.png',
       bgImage: '/banner-bg-1.jpg',
+      link: `/${lang}/how-to-earn`, // TouchPoints kazanma sayfasına
     },
     {
       category: dict.banner2Category,
@@ -29,6 +30,7 @@ export default function PageContent({ lang, dict }: PageContentProps) {
       description: dict.banner2Description,
       cta: dict.banner2CTA,
       bgImage: '/banner-bg-2.jpg',
+      link: `/${lang}/how-to-pay`, // TouchPoints harcama sayfasına
     },
     {
       category: dict.banner3Category,
@@ -36,6 +38,7 @@ export default function PageContent({ lang, dict }: PageContentProps) {
       description: dict.banner3Description,
       cta: dict.banner3CTA,
       bgImage: '/banner-bg-1.jpg',
+      link: `/${lang}/partners`, // Partnerler sayfasına
     },
     {
       category: dict.banner4Category,
@@ -43,6 +46,7 @@ export default function PageContent({ lang, dict }: PageContentProps) {
       description: '',
       cta: dict.banner4CTA,
       bgImage: '/banners/touchpoints-max.png',
+      link: `/${lang}/campaigns/touchpoints-max`, // TouchPoints Max kampanyasına
     },
   ];
 

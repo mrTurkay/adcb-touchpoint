@@ -7,10 +7,34 @@
   --color-brand: #d0006f;
   --color-text-dark: #273239;
   --color-text-heading: #38363a;
+
+  /* Typography - Heading Sizes */
   --font-size-h1: 48px;
+  --font-size-h1-mobile: 32px;
   --line-height-h1: 110%;
-  --font-size-h5: 24px;
-  --line-height-h5: 32px;
+
+  --font-size-h2: 40px;
+  --font-size-h2-mobile: 28px;
+  --line-height-h2: 110%;
+
+  --font-size-h3: 32px;
+  --font-size-h3-mobile: 24px;
+  --line-height-h3: 120%;
+
+  --font-size-h4: 24px;
+  --font-size-h4-mobile: 20px;
+  --line-height-h4: 130%;
+
+  --font-size-h5: 20px;
+  --font-size-h5-mobile: 18px;
+  --line-height-h5: 140%;
+
+  /* Body Text */
+  --font-size-body: 16px;
+  --font-size-body-lg: 18px;
+  --font-size-body-sm: 14px;
+  --font-size-caption: 12px;
+  --line-height-body: 150%;
   /* --color-avocado-100: oklch(0.99 0 0);
   --color-avocado-200: oklch(0.98 0.04 113.22);
   --color-avocado-300: oklch(0.94 0.11 115.03);
@@ -26,6 +50,63 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-dm: var(--font-dm-sans);
+}
+
+/* ============================================
+   Typography Utility Classes
+   ============================================ */
+
+/* Section Headings - Most common pattern: text-[32px] md:text-[48px] */
+.heading-section {
+  @apply font-dm font-bold leading-[110%] tracking-[0%] text-[#273239];
+  font-size: var(--font-size-h3-mobile);
+}
+@media (min-width: 768px) {
+  .heading-section {
+    font-size: var(--font-size-h1);
+  }
+}
+
+/* Hero Heading - text-[32px] md:text-[55px] */
+.heading-hero {
+  @apply font-dm font-bold leading-[110%];
+  font-size: var(--font-size-h3-mobile);
+}
+@media (min-width: 768px) {
+  .heading-hero {
+    font-size: 55px;
+  }
+}
+
+/* Card Title */
+.heading-card {
+  @apply font-dm font-bold leading-[130%] text-[#273239];
+  font-size: var(--font-size-body);
+}
+@media (min-width: 768px) {
+  .heading-card {
+    font-size: var(--font-size-h5);
+  }
+}
+
+/* Body Text Variants */
+.text-body {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+.text-body-lg {
+  font-size: var(--font-size-body);
+}
+@media (min-width: 768px) {
+  .text-body-lg {
+    font-size: var(--font-size-body-lg);
+  }
+}
+.text-body-sm {
+  font-size: var(--font-size-body-sm);
+}
+.text-caption {
+  font-size: var(--font-size-caption);
 }
 
 .bg_gradient {

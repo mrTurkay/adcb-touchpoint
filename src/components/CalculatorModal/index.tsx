@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useCalculator } from '@/hooks/useCalculator';
 import { useConfigContext } from '@/hooks/useConfig';
 
@@ -40,14 +41,17 @@ interface CalculatorModalProps {
   isOpen: boolean;
   onClose: () => void;
   dictionary: Dictionary;
+  lang?: string;
 }
 
 export default function CalculatorModal({
   isOpen,
   onClose,
   dictionary,
+  lang = 'en',
 }: CalculatorModalProps) {
   const t = dictionary;
+  const router = useRouter();
 
   // Use runtime calculator config
   const { config } = useConfigContext();
@@ -170,14 +174,35 @@ export default function CalculatorModal({
     }
     // Fallback calculation when runtime config not available
     if (!selectedProduct || amount <= 0) return 0;
-    // Basic fallback rates
-    const fallbackRates: Record<string, number> = {
-      CASA: 1,
-      Cards: 1.5,
-      Loans: 1,
-      'Electronic Channels': 1,
-    };
-    return Math.round(amount * (fallbackRates[selectedProduct] ?? 1));
+
+    // Bu kısmı örnek olarak yapıldı. Çalışıyor.
+    if (selectedProduct === 'Cards' && selectedCard) {
+      const cardRates: Record<string, number> = {
+        'ADCB TouchPoints Infinite Credit Card': 1.5,
+        'ADCB TouchPoints Titanium Credit Card': 1.25,
+        'ADCB Lulu Platinum Credit Card': 1.0,
+        'ADCB Traveller Credit Card': 1.0,
+        'ADCB Betaqti Credit Card': 0.75,
+        'ADCB TouchPoints Debit Card': 0.5,
+        'ADCB Signature Debit Card': 0.35,
+        'ADCB Standard Debit Card': 0.25,
+      };
+      const rate = cardRates[selectedCard] ?? 1;
+      return Math.round(amount * rate);
+    }
+
+    // Product-specific calculations
+    if (selectedProduct === 'CASA') {
+      return Math.round(amount * 0.1 * 12); // Monthly balance * rate * 12
+    }
+    if (selectedProduct === 'Loans') {
+      return Math.round((amount / 1000) * 0.5); // Per 1000 AED
+    }
+    if (selectedProduct === 'Electronic Channels') {
+      return Math.round(amount * 2 * 12); // Transactions per month * rate * 12
+    }
+
+    return Math.round(amount);
   };
 
   const formatAmount = (value: number) => {
@@ -290,11 +315,35 @@ export default function CalculatorModal({
                   )}
                 </div>
 
-                {/* Step indicator */}
+                {/* Step indicator with progress bar */}
                 {step < 5 && (
-                  <p className="text-center text-white text-xs md:text-sm mb-4">
-                    {step}/{totalSteps} {t.calculatorModalSteps}
-                  </p>
+                  <div className="mb-6">
+                    <div className="flex justify-center items-center gap-2 mb-3">
+                      {[1, 2, 3, 4].map(s => (
+                        <div
+                          key={s}
+                          className={`h-1.5 rounded-full transition-all duration-300 ${
+                            s <= step ? 'w-8 bg-white' : 'w-4 bg-white/30'
+                          } ${
+                            // Skip steps for non-Cards products
+                            selectedProduct &&
+                            selectedProduct !== 'Cards' &&
+                            (s === 2 || s === 3)
+                              ? 'hidden'
+                              : ''
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <p className="text-center text-white text-xs md:text-sm">
+                      {selectedProduct === 'Cards' || !selectedProduct
+                        ? `${step}/${totalSteps}`
+                        : step === 1
+                          ? '1/2'
+                          : '2/2'}{' '}
+                      {t.calculatorModalSteps}
+                    </p>
+                  </div>
                 )}
 
                 {/* Step Content */}
@@ -410,7 +459,7 @@ export default function CalculatorModal({
                         {t.calculatorModalAmountPerAnnum}
                       </h3>
                       <div className="text-white text-4xl font-bold mb-6">
-                        {formatAmount(amount)}
+                        AED {amount.toLocaleString()}
                       </div>
                       <div className="relative px-4">
                         <input
@@ -425,6 +474,11 @@ export default function CalculatorModal({
                             background: `linear-gradient(to right, #FF5B51 0%, #FF5B51 ${((amount - 1000) / 99000) * 100}%, rgba(255,255,255,0.3) ${((amount - 1000) / 99000) * 100}%, rgba(255,255,255,0.3) 100%)`,
                           }}
                         />
+                        {/* Min/Max labels */}
+                        <div className="flex justify-between mt-2 text-white/60 text-xs">
+                          <span>AED 1,000</span>
+                          <span>AED 100,000</span>
+                        </div>
                         <style jsx>{`
                           input[type='range']::-webkit-slider-thumb {
                             -webkit-appearance: none;
@@ -476,7 +530,8 @@ export default function CalculatorModal({
                               {t.calculatorModalCardTypeSelected}
                             </p>
                             <p className="text-white text-lg md:text-2xl font-bold">
-                              {getCardTypeLabel(selectedCardType)}
+                              {selectedCard ||
+                                getCardTypeLabel(selectedCardType)}
                             </p>
                           </div>
                         )}
@@ -527,7 +582,10 @@ export default function CalculatorModal({
                         {t.calculatorModalStartAgain}
                       </button>
                       <button
-                        onClick={resetAndClose}
+                        onClick={() => {
+                          resetAndClose();
+                          router.push(`/${lang}/offers`);
+                        }}
                         className="w-[150px] md:w-[132px] h-[54px] rounded-[40px] text-base font-semibold bg-white hover:bg-white/90 transition-all"
                       >
                         <span className="bg-gradient-to-r from-[#680C61] via-[#D10057] to-[#FF5B51] bg-clip-text text-transparent">

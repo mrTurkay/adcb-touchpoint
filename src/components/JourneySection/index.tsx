@@ -11,9 +11,7 @@ export default function JourneySection({
       <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8 pad-65-lg">
         {/* Header */}
         <div className="flex flex-col gap-8 mb-6 md:mb-16 pb-6 md:pb-0">
-          <h2 className="font-dm font-bold whitespace-pre-line text-[32px] md:text-[48px] leading-[110%] tracking-[0%] text-[#273239]">
-            {title}
-          </h2>
+          <h2 className="heading-section whitespace-pre-line">{title}</h2>
           <p className="font-dm text-base md:text-lg font-normal leading-[26px] tracking-[0%] text-gray-700">
             {subtitle}
           </p>

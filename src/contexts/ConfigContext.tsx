@@ -78,10 +78,9 @@ export function ConfigProvider({
         const langConfig = await loadFullConfig(lang);
         setConfig(langConfig);
       } catch (err) {
-        console.error('Failed to load config:', err);
-        setError(
-          err instanceof Error ? err : new Error('Failed to load config')
-        );
+        // Silent fail - config is optional, app works with static data
+        console.warn('Runtime config not available, using static data');
+        setError(null);
       } finally {
         setIsLoading(false);
       }

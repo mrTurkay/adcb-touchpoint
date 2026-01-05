@@ -31,9 +31,7 @@ export default function PartnersSection({
       {/* Header - with padding */}
       <div className="mx-auto px-6 sm:px-6 lg:px-8 pad-65-lg">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 md:mb-16 gap-4">
-          <h2 className="font-dm text-[32px] md:text-[48px] font-bold leading-[110%] tracking-[0%] text-[#273239]">
-            {title}
-          </h2>
+          <h2 className="heading-section">{title}</h2>
           <Link
             href={`/${lang}/partners`}
             className="hidden md:inline-block font-dm text-base font-medium text-[#9B1B6E] border-2 border-[#9B1B6E] rounded-full px-6 py-2 hover:bg-[#9B1B6E] hover:text-white transition-colors"
